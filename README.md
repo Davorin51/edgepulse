@@ -6,6 +6,20 @@ A local-first telemetry and fault-injection lab: native Linux measurements, a Fa
 backend, and an interactive browser dashboard. Run it without a board, then connect a Linux
 agent when hardware is available. Original source; no employer/university code or paid model APIs.
 
+## Start here: an embedded release check
+
+Can the monitoring stack detect that a device stopped reporting, then confirm that it
+really came back? EdgePulse turns that into a repeatable check with a pass/fail report.
+
+| Check | What it demonstrates | Evidence |
+| --- | --- | --- |
+| Linux agent recovery | Real /proc samples, a deliberate agent stop, an offline incident and recovery after fresh data | [Run it and see the sample report](docs/linux-recovery-check.md) |
+| Alert handling | Simulated heat and telemetry loss open and resolve the right incidents | [Automated fault drill](#automated-fault-drill) |
+| FPGA benchmark | Parse a KV260 UART log and flag a latency regression against a baseline | [KV260 benchmark workflow](docs/fpga-kv260.md) |
+
+Use the [Linux device protocol](docs/real-device-validation.md) to repeat the recovery
+scenario on a separate target. The one-command example uses the local Linux host.
+
 ## Three explicit modes
 
 - **Hosted browser demo:** synthetic, deterministic-model telemetry; no physical board connected.

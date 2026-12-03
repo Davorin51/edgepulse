@@ -135,3 +135,7 @@ def main():
     except KeyboardInterrupt:
         return 130
     return 0 if delivered else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

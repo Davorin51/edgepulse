@@ -17,6 +17,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest --cov=edgepulse --cov-fail-under=80
+      - run: python -m edgepulse.linux_check
       - run: python -m build
       - name: Docker build and readiness
         run: |
