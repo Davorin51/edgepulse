@@ -2,3 +2,5 @@ include docs/fpga-kv260.md
 include tests/fixtures/kv260-uart-synthetic.txt
 include docs/linux-recovery-check.md
 include docs/examples/linux-recovery.json
+include docs/release-report.md
+include docs/examples/release-report.md

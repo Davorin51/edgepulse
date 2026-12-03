@@ -20,6 +20,9 @@ really came back? EdgePulse turns that into a repeatable check with a pass/fail 
 Use the [Linux device protocol](docs/real-device-validation.md) to repeat the recovery
 scenario on a separate target. The one-command example uses the local Linux host.
 
+Combine the three results into [one validation report](docs/release-report.md) for
+review or CI. The report keeps measured, simulated and UART evidence distinct.
+
 ## Three explicit modes
 
 - **Hosted browser demo:** synthetic, deterministic-model telemetry; no physical board connected.
