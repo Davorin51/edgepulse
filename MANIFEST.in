@@ -1,0 +1,2 @@
+include docs/fpga-kv260.md
+include tests/fixtures/kv260-uart-synthetic.txt
