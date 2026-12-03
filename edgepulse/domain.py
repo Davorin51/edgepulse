@@ -3,6 +3,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from edgepulse.agent_sample import DEVICE_ID
+
 
 class Mode(StrEnum):
     measured = "measured"
@@ -17,7 +19,7 @@ class Fault(StrEnum):
 
 class Sample(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
-    device_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,48}$")
+    device_id: str = Field(pattern=DEVICE_ID)
     name: str = Field(min_length=1, max_length=64)
     platform: str = Field(min_length=1, max_length=64)
     mode: Mode = Mode.measured
