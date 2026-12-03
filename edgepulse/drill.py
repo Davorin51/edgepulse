@@ -27,11 +27,13 @@ class DrillError(Exception):
 
 
 @contextmanager
-def simulator():
+def local_lab(*, token: str, demo: bool):
     with TemporaryDirectory(prefix="edgepulse-drill-") as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         host, port = listener.getsockname()
-        app = create_app(database=Path(directory) / "drill.sqlite3", token="", read_token="")
+        app = create_app(
+            database=Path(directory) / "drill.sqlite3", token=token, read_token="", demo=demo
+        )
         server = uvicorn.Server(
             uvicorn.Config(
                 app,
@@ -58,6 +60,10 @@ def simulator():
             worker.join(timeout=5)
             if worker.is_alive():
                 raise DrillError("The local simulator did not shut down")
+
+
+def simulator():
+    return local_lab(token="", demo=True)
 
 
 def request_json(client, method, path):

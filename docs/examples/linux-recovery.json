@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "check": "local_linux_agent_recovery",
+  "mode": "measured",
+  "scope": "local Linux host and deliberate agent-process stop; no external board",
+  "passed": true,
+  "stages": [
+    {
+      "stage": "baseline",
+      "state": "online",
+      "wait_s": 2.525,
+      "fresh_samples_confirmed": true,
+      "incident_id": null,
+      "incident_status": null
+    },
+    {
+      "stage": "outage",
+      "state": "offline",
+      "wait_s": 12.698,
+      "fresh_samples_confirmed": false,
+      "incident_id": 1,
+      "incident_status": "open"
+    },
+    {
+      "stage": "recovery",
+      "state": "online",
+      "wait_s": 3.143,
+      "fresh_samples_confirmed": true,
+      "incident_id": 1,
+      "incident_status": "resolved"
+    }
+  ]
+}
