@@ -11,8 +11,11 @@ import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Protocol
 
-from edgepulse.domain import Sample
+
+class TelemetrySample(Protocol):
+    def model_dump_json(self) -> str: ...
 
 
 class DeliveryError(Exception):
@@ -67,7 +70,7 @@ class HTTPTransport:
         self.token, self.timeout = token, timeout
         self.opener = urllib.request.build_opener(NoRedirect())
 
-    def __call__(self, sample: Sample) -> None:
+    def __call__(self, sample: TelemetrySample) -> None:
         request = urllib.request.Request(
             self.url,
             data=sample.model_dump_json().encode(),
@@ -117,7 +120,7 @@ class LatestDelivery:
 
     def __init__(
         self,
-        send: Callable[[Sample], None],
+        send: Callable[[TelemetrySample], None],
         *,
         retry_base: float = 2,
         retry_max: float = 60,
@@ -132,7 +135,7 @@ class LatestDelivery:
         self.retry_base, self.retry_max = retry_base, retry_max
         self.next_attempt, self.delay, self.discarded = 0.0, 0.0, 0
 
-    def offer(self, sample: Sample) -> DeliveryResult:
+    def offer(self, sample: TelemetrySample) -> DeliveryResult:
         now = self.clock()
         if now < self.next_attempt:
             self.discarded += 1

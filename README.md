@@ -50,6 +50,10 @@ beside the source package: it contains the dashboard served by the backend.
 
 ## Connect an agent
 
+For a pilot on a device you don't want to provision, use the
+[portable Python agent](docs/portable-agent.md). Copy a single file to an existing
+Linux device and run it with Python 3.11+; no pip, Git, Docker or root on the target.
+
 Generate a token with `python -c "import secrets; print(secrets.token_urlsafe(32))"` and set the same
 `EDGEPULSE_TOKEN` environment variable on backend and agent. Ingestion is disabled for short/missing
 tokens. Don't commit the token. Default server binding is loopback; opt into a trusted LAN with

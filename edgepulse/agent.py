@@ -1,15 +1,17 @@
 """Read-only Linux agent. No remote shell or command execution endpoints."""
 
 import argparse
+import getpass
 import json
 import math
 import os
+import sys
 import time
 from dataclasses import asdict
 from pathlib import Path
 
+from edgepulse.agent_sample import AgentSample
 from edgepulse.delivery import FatalDeliveryError, HTTPTransport, LatestDelivery
-from edgepulse.domain import Sample
 
 
 def cpu_counters(proc: Path):
@@ -62,8 +64,27 @@ def main():
         "--retry-max", type=float, default=60, help="Maximum exponential retry delay"
     )
     parser.add_argument("--timeout", type=float, default=5, help="Per-request timeout in seconds")
+    parser.add_argument(
+        "--prompt-token", action="store_true", help="Read the token from the terminal without echo"
+    )
     args = parser.parse_args()
     token = os.environ.get("EDGEPULSE_TOKEN", "")
+    if args.prompt_token:
+        if not sys.stdin.isatty():
+            parser.error(
+                "--prompt-token requires an interactive terminal; otherwise set EDGEPULSE_TOKEN"
+            )
+        try:
+            # Turn a failed echo-control setup into an error rather than echoing a secret.
+            import warnings
+
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", getpass.GetPassWarning)
+                token = getpass.getpass("EdgePulse token: ")
+        except (EOFError, getpass.GetPassWarning):
+            parser.error("Could not read the token securely; set EDGEPULSE_TOKEN instead")
+        except KeyboardInterrupt:
+            return 130
     if (
         len(token) < 24
         or not math.isfinite(args.interval)
@@ -74,7 +95,7 @@ def main():
     try:
         transport = HTTPTransport(args.url, token, args.timeout)
         delivery = LatestDelivery(transport, retry_base=args.retry_base, retry_max=args.retry_max)
-        Sample(
+        AgentSample(
             device_id=args.id,
             name=args.name,
             platform=args.platform,
@@ -107,7 +128,7 @@ def main():
                 )
                 continue
             try:
-                payload = Sample(
+                payload = AgentSample(
                     device_id=args.id,
                     name=args.name,
                     platform=args.platform,
