@@ -139,6 +139,13 @@ Use the read-only observation tool and the step-by-step protocol in
 agent interruption/offline, and reconnection/recovery as separate JSON evidence files.
 These checks must still be run on physical hardware; CI only validates their logic.
 
+## FPGA benchmark validation (KV260)
+
+Turn the UART log from the linked bare-metal CIFAR-10 accelerator into a structured
+correctness and latency report. Optionally compare it with a baseline and fail on a
+service-latency regression. This is an offline host-side tool, not another dashboard mode.
+See the [KV260 capture and validation guide](docs/fpga-kv260.md).
+
 ## Tests
 
 ```bash
@@ -164,4 +171,5 @@ write access but is not per-device cryptographic attestation. No OTA update or a
 Next: board validation on Raspberry Pi/Jetson, device enrollment and scoped read authentication,
 TLS provisioning, an explicitly timestamped historical ingestion path if lossless buffering is needed,
 UI end-to-end automation, then optional Jetson-specific
-GPU collectors. An FPGA UART/AXI-counter adapter is a future integration, not implemented hardware.
+GPU collectors. The KV260 UART report is available off-target; physical-board validation
+and continuous FPGA telemetry are still pending.

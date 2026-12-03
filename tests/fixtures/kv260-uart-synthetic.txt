@@ -1,0 +1,10 @@
+CIFAR10 KV260 BENCHMARK
+Generic timer: 100000000 Hz
+MATCH warmup sample=0
+MATCH warmup sample=1
+MATCH warmup sample=0 (replay)
+Measuring 20 calls; checking every logit.
+IP observed us: min=990 avg=1000 max=1010
+Service us: min=1180 avg=1200 max=1220
+Service rate estimate: 833.333 images/s
+PASS: warmup/replay and 20 measured calls, all logits match.
