@@ -77,7 +77,7 @@ def test_acknowledge_disabled_without_write_token(tmp_path, monkeypatch):
 
 
 def test_dashboard_incident_contract():
-    dist = Path(__file__).resolve().parents[1] / "dist"
+    dist = Path(__file__).resolve().parents[1] / "edgepulse" / "web"
     html = (dist / "index.html").read_text()
     js = (dist / "app.js").read_text()
     for element in ("incident-list", "incident-status", "incident-device", "incident-token"):
