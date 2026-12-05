@@ -5,3 +5,4 @@ include docs/examples/linux-recovery.json
 include docs/release-report.md
 include docs/examples/release-report.md
 include docs/portable-agent.md
+include docs/releases/v0.3.0.md

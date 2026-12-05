@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Serve the dashboard directly from an installed wheel; a source checkout is not needed.
+- Package a portable, dependency-free Linux agent for short pilots.
+- Provide automated fault drills, local Linux recovery checks, and KV260 UART benchmark comparisons.
+- Summarize validation as Markdown and optional JUnit XML, with explicit evidence scope.
+- Persist incident history, support optional read authentication and expose device history.
+- Ship release assets with SHA-256 checksums. Physical Pi 5 and KV260 integration checks remain separate.
+
 ## 0.2.0
 
 - Add configurable exponential retry/backoff for transient Linux-agent transport failures.

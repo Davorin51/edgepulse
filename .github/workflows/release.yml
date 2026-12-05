@@ -1,0 +1,60 @@
+name: Publish EdgePulse release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/releases/v*.md'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: edgepulse-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Determine release version
+        id: version
+        run: |
+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -f "docs/releases/v$version.md"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+      - name: Verify and package
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          pip install -e '.[dev]'
+          ruff check .
+          ruff format --check .
+          pytest --cov=edgepulse --cov-fail-under=80
+          node --check edgepulse/web/app.js
+          bash scripts/build-release.sh "$TAG"
+      - name: Publish tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; no changes made."
+            exit 0
+          fi
+          existing="$(git ls-remote --tags origin "refs/tags/$TAG")"
+          if [[ -n "$existing" && "${existing%%$'\t'*}" != "$GITHUB_SHA" ]]; then
+            echo "Refusing to attach this build to an existing tag on a different commit." >&2
+            exit 1
+          fi
+          gh release create "$TAG" release-artifacts/* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "EdgePulse $TAG" --notes-file "docs/releases/$TAG.md"

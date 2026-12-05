@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "dist"
+ROOT = Path(__file__).resolve().parents[1] / "edgepulse" / "web"
 
 
 def test_alert_center_markup():

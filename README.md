@@ -37,6 +37,18 @@ The hosted static Site does not receive your private telemetry. Run the included
 
 ## Start locally (Python 3.11+)
 
+For a quick try, download the wheel from [GitHub Releases](https://github.com/Davorin51/edgepulse/releases)
+and install it in a virtual environment. The dashboard is bundled with the wheel.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install ./edgepulse_lab-0.3.0-py3-none-any.whl
+python -m edgepulse.server
+```
+
+To run from a source checkout instead:
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -45,8 +57,7 @@ python -m edgepulse.server
 ```
 
 On Windows activate `.venv\Scripts\Activate.ps1`; the server/demo works there, while the measurement
-agent requires Linux /proc. Open http://127.0.0.1:8000 in your browser. Keep the `dist/` directory
-beside the source package: it contains the dashboard served by the backend.
+agent requires Linux /proc. Open http://127.0.0.1:8000 in your browser.
 
 ## Connect an agent
 
@@ -173,7 +184,7 @@ See the [KV260 capture and validation guide](docs/fpga-kv260.md).
 ruff check .
 ruff format --check .
 pytest -q --cov=edgepulse
-node --check dist/app.js
+node --check edgepulse/web/app.js
 python -m build
 ```
 

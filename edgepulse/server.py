@@ -167,7 +167,7 @@ def create_app(database=None, token=None, demo=True, clock=time.time, *, read_to
         faults[device] = fault
         return {"device": device, "fault": fault, "scope": "simulator_only"}
 
-    static = Path(__file__).resolve().parent.parent / "dist"
+    static = Path(__file__).resolve().parent / "web"
     if static.exists():
 
         @app.get("/")
