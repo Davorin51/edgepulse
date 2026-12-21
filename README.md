@@ -13,12 +13,17 @@ really came back? EdgePulse turns that into a repeatable check with a pass/fail 
 
 | Check | What it demonstrates | Evidence |
 | --- | --- | --- |
-| Linux agent recovery | Real /proc samples, a deliberate agent stop, an offline incident and recovery after fresh data | [Run it and see the sample report](docs/linux-recovery-check.md) |
+| Linux agent recovery | Real /proc samples, a deliberate agent stop, an offline incident and recovery after fresh data | [Physical KV260 results](examples/kv260-validation/) · [Local Linux check](docs/linux-recovery-check.md) |
 | Alert handling | Simulated heat and telemetry loss open and resolve the right incidents | [Automated fault drill](#automated-fault-drill) |
 | FPGA benchmark | Parse a KV260 UART log and flag a latency regression against a baseline | [KV260 benchmark workflow](docs/fpga-kv260.md) |
 
 Use the [Linux device protocol](docs/real-device-validation.md) to repeat the recovery
 scenario on a separate target. The one-command example uses the local Linux host.
+
+**Measured on Kria KV260:** 83 ARM64 telemetry samples, a 180-second baseline, and three
+controlled agent-stop/restart cycles. Offline incidents opened 12.04–12.64 s after the last
+sample; the same incidents closed within 2.53 s after telemetry resumed. The board did not
+reboot and Ethernet responded during each interruption. [Results and saved dashboard](examples/kv260-validation/).
 
 Combine the three results into [one validation report](docs/release-report.md) for
 review or CI. The report keeps measured, simulated and UART evidence distinct.
@@ -32,7 +37,7 @@ review or CI. The report keeps measured, simulated and UART evidence distinct.
 - **Measured Linux agent:** CPU usage from /proc counter deltas, available/total memory, uptime,
   and an optional thermal-zone temperature. No GPU, inference FPS or FPGA metrics are invented.
 
-Raspberry Pi and Jetson are intended Linux deployment targets, not boards tested in this environment.
+Kria KV260 is a tested Linux target for this recovery scenario. Raspberry Pi and Jetson remain intended, unverified board targets.
 The hosted static Site does not receive your private telemetry. Run the included backend locally.
 
 ## Start locally (Python 3.11+)
@@ -147,7 +152,7 @@ docker compose up --build
 ```
 
 The published port binds to host loopback. The container runs as a non-root user, retains SQLite in
-a named volume, uses no host /proc mount and never receives the Docker socket. Docker was unavailable in the authoring environment. The [first GitHub Actions run](https://github.com/Davorin51/edgepulse/actions/runs/41489569383) subsequently passed on Python 3.11 and 3.12, including Docker image build, Compose startup and the service readiness check. Physical board testing remains pending.
+a named volume, uses no host /proc mount and never receives the Docker socket. Docker was unavailable in the authoring environment. The [first GitHub Actions run](https://github.com/Davorin51/edgepulse/actions/runs/41489569383) subsequently passed on Python 3.11 and 3.12, including Docker image build, Compose startup and the service readiness check. See the KV260 results above for a separate physical-board test.
 
 ## Architecture
 
@@ -169,7 +174,7 @@ not a hosted Python backend. The source archive includes both the Python system 
 Use the read-only observation tool and the step-by-step protocol in
 [docs/real-device-validation.md](docs/real-device-validation.md). It records baseline,
 agent interruption/offline, and reconnection/recovery as separate JSON evidence files.
-These checks must still be run on physical hardware; CI only validates their logic.
+See the [physical KV260 results](examples/kv260-validation/) for the completed run. CI does not reproduce physical-board measurements.
 
 ## FPGA benchmark validation (KV260)
 
@@ -195,13 +200,11 @@ See docs/verification.md for executed results and remaining limits.
 
 ## Scope and next milestones
 
-This is a single-owner lab prototype, not an Internet-facing management service. Dashboard reads
-are unauthenticated; protect access before storing real device telemetry on a shared network.
+This is a single-owner lab prototype, not an Internet-facing management service. Dashboard reads can use a separate read token. Configure it and protect access before storing real device telemetry on a shared network.
 SQLite device IDs are not a full enrollment/ownership system. The shared token authenticates
 write access but is not per-device cryptographic attestation. No OTA update or arbitrary commands.
 
-Next: board validation on Raspberry Pi/Jetson, device enrollment and scoped read authentication,
-TLS provisioning, an explicitly timestamped historical ingestion path if lossless buffering is needed,
-UI end-to-end automation, then optional Jetson-specific
-GPU collectors. The KV260 UART report is available off-target; physical-board validation
-and continuous FPGA telemetry are still pending.
+Next: physical validation on Raspberry Pi and Jetson, device enrollment and per-device scoping,
+TLS provisioning, a timestamped ingestion path if lossless buffering is needed, UI automation,
+and optional Jetson-specific GPU collectors. The KV260 UART result is a separate offline analysis
+of a real bare-metal capture; continuous FPGA telemetry is not validated.

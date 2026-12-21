@@ -1,0 +1,3 @@
+EdgePulse v0.3.0; host Python 3.13.5; pytest
+148 tests passed.
+Software-only. Not part of hardware results.

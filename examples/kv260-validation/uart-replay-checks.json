@@ -1,0 +1,87 @@
+{
+  "reference": {
+    "origin": "archived physical UART capture (previous bare-metal exercise, no new capture)",
+    "expected_and_observed_exit_code": 0,
+    "report": {
+      "schema_version": 1,
+      "adapter": "kv260-cifar10-vitis-uart",
+      "source": "uart_capture",
+      "capture_sha256": "a226ff621a7bbb05cce798306ffa85fcae07995afda75f90dea60107fe64784e",
+      "status": "passed",
+      "reason": null,
+      "timer_hz": 99999001,
+      "measured_calls": 100,
+      "all_logits_match": true,
+      "ip_observed_us": {
+        "min": 29190,
+        "avg": 29190,
+        "max": 29190
+      },
+      "service_us": {
+        "min": 29192,
+        "avg": 29192,
+        "max": 29192
+      }
+    }
+  },
+  "synthetic-truncated": {
+    "origin": "synthetic edit: PASS marker removed from archived capture",
+    "expected_and_observed_exit_code": 1,
+    "report": {
+      "schema_version": 1,
+      "adapter": "kv260-cifar10-vitis-uart",
+      "source": "uart_capture",
+      "capture_sha256": "6cb31dd90432fe1e13c24f863c553fec20bd346913c17d28c59359b07481360f",
+      "status": "incomplete",
+      "reason": "benchmark_pass_missing",
+      "timer_hz": 99999001,
+      "measured_calls": 100,
+      "all_logits_match": null,
+      "ip_observed_us": {
+        "min": 29190,
+        "avg": 29190,
+        "max": 29190
+      },
+      "service_us": {
+        "min": 29192,
+        "avg": 29192,
+        "max": 29192
+      }
+    }
+  },
+  "synthetic-slow": {
+    "origin": "synthetic edit: reported mean firmware service time increased; not a new hardware measurement",
+    "expected_and_observed_exit_code": 1,
+    "report": {
+      "schema_version": 1,
+      "adapter": "kv260-cifar10-vitis-uart",
+      "source": "uart_capture",
+      "capture_sha256": "9e378e4a713e7903d846b08f8f79a353248706eafb486084ce208251fb4e29b8",
+      "status": "passed",
+      "reason": null,
+      "timer_hz": 99999001,
+      "measured_calls": 100,
+      "all_logits_match": true,
+      "ip_observed_us": {
+        "min": 29190,
+        "avg": 29190,
+        "max": 29190
+      },
+      "service_us": {
+        "min": 32112,
+        "avg": 32112,
+        "max": 32112
+      },
+      "comparison": {
+        "baseline_sha256": "a226ff621a7bbb05cce798306ffa85fcae07995afda75f90dea60107fe64784e",
+        "metric": "service_us.avg",
+        "max_regression_pct": 5.0,
+        "baseline_us": 29192,
+        "current_us": 32112,
+        "change_pct": 10.00274,
+        "status": "regressed",
+        "reason": null
+      }
+    }
+  }
+}

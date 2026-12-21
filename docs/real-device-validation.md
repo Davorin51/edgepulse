@@ -1,7 +1,8 @@
 # EdgePulse v0.3 — real Linux device validation
 
 This protocol is **not** evidence that a Raspberry Pi or Jetson has already been tested.
-It provides repeatable operator-run checks and locally saved JSON observations. No remote
+A [completed KV260 run](../examples/kv260-validation/) provides measured results for that
+target only. This protocol provides repeatable operator-run checks and locally saved JSON observations. No remote
 commands, SSH credentials, simulated device data or telemetry tokens are recorded.
 
 ## Setup

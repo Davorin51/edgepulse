@@ -5,8 +5,8 @@ The browser demo was opened through the managed preview, and heat/pause controls
 A simulated Jetson card changed to HOT at 88°C; a paused card's sample stream stopped. These are
 simulation results, not board measurements. API tests use isolated temporary SQLite databases.
 
-Docker is unavailable in the authoring environment. No Raspberry Pi, Jetson, FPGA, power draw,
-network-throughput or hardware latency result is claimed. The GitHub Actions workflow was subsequently run after publication; see the verified result below.
+For this initial authoring-host run, Docker was unavailable and no physical-board measurements,
+power, or network throughput were taken. The GitHub Actions workflow was subsequently run after publication; see the verified result below.
 
 Final local result: **36 passed**, **94.29% Python statement coverage**. Ruff lint/format,
 JavaScript syntax and Python sdist/wheel builds passed. One dependency deprecation warning
@@ -31,3 +31,11 @@ redirect target. Deterministic-clock tests check exponential delay, cap, fresh-s
 and discarded counts; additional tests cover malformed acknowledgements, timeouts, HTTP error
 classification, invalid configuration, bounded collection failures and sanitized fatal logs.
 These tests do not require or demonstrate an attached Raspberry Pi/Jetson.
+
+## v0.3.0 physical KV260 verification
+
+A [physical KV260 run](../examples/kv260-validation/) recorded 83 real telemetry samples, a
+180-second baseline and three successful agent-stop/restart cycles. Ethernet remained reachable
+and the board did not reboot. The offline incidents opened in 12.04–12.64 s and each resolved
+after fresh telemetry arrived. A separate local run passed 148 release tests on Python 3.13.5.
+The included UART replay labels the earlier physical capture and the two synthetic controls separately.
