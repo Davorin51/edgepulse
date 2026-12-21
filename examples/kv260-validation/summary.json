@@ -1,0 +1,56 @@
+{
+  "release": "v0.3.0",
+  "board": "AMD Kria KV260",
+  "board_os": "Ubuntu 22.04.5 LTS, ARM64",
+  "agent_python": "3.12.16 (separate runtime)",
+  "host_regression_python": "3.13.5",
+  "date_utc": "2026-12-21",
+  "baseline_observation_s": 180,
+  "observation_time_s": 353.54,
+  "samples": 83,
+  "expected_interval_s": 3,
+  "in_run_gap_median_s": 3.048,
+  "in_run_gap_p95_s": 3.051,
+  "in_run_gap_max_s": 3.052,
+  "same_board_boot": true,
+  "temperature_reported": false,
+  "cycles": [
+    {
+      "cycle": 1,
+      "incident_id": 1,
+      "last_sample_s": 175.805,
+      "incident_opened_s": 188.448,
+      "first_recovery_sample_s": 211.666,
+      "incident_resolved_s": 212.46,
+      "detection_s": 12.643,
+      "resolution_after_data_returns_s": 0.794,
+      "sample_gap_s": 35.862,
+      "ethernet_ping_pass": true
+    },
+    {
+      "cycle": 2,
+      "incident_id": 2,
+      "last_sample_s": 232.929,
+      "incident_opened_s": 245.478,
+      "first_recovery_sample_s": 269.33,
+      "incident_resolved_s": 269.489,
+      "detection_s": 12.549,
+      "resolution_after_data_returns_s": 0.159,
+      "sample_gap_s": 36.402,
+      "ethernet_ping_pass": true
+    },
+    {
+      "cycle": 3,
+      "incident_id": 3,
+      "last_sample_s": 290.466,
+      "incident_opened_s": 302.503,
+      "first_recovery_sample_s": 326.992,
+      "incident_resolved_s": 329.516,
+      "detection_s": 12.037,
+      "resolution_after_data_returns_s": 2.524,
+      "sample_gap_s": 36.526,
+      "ethernet_ping_pass": true
+    }
+  ],
+  "software_tests_passed": 148
+}

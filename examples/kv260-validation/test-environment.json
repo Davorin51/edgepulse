@@ -1,0 +1,14 @@
+{
+  "source_release_url": "https://github.com/Davorin51/edgepulse/releases/tag/v0.3.0",
+  "source_archive_sha256": "909995eaa4821857e45c15fa5b07927a1a51ac9f3af9ea95d21dba6f72188abd",
+  "portable_agent_bundle_sha256": "a9018196b626331eeb9f2eb8676ded8ee820c31bdcaf2ed8bfcaede4a7c9df2f",
+  "selected_host_versions": {
+    "fastapi": "0.168.3",
+    "starlette": "1.11.2",
+    "uvicorn": "0.58.0",
+    "pydantic": "2.14.4",
+    "pytest": "9.2.0",
+    "httpx": "0.29.0"
+  },
+  "hardware_acceptance": "180-second baseline; 3 out of 3 distinct incident cycles; measured recovery and same incident closure; Ethernet ping retained; same board boot"
+}

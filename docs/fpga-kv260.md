@@ -57,5 +57,6 @@ python -m edgepulse.fpga tests/fixtures/kv260-uart-synthetic.txt
 ```
 
 This fixture is fabricated to match the firmware's text format; none of its values
-are FPGA results. The parser is tested off-target. A fresh capture from a physical
-KV260 is still required to validate the complete integration.
+are FPGA results. The parser runs off-target. See the [archived physical UART capture replay](../examples/kv260-validation/uart-replay-checks.json)
+for a separate bench example, including a deliberately truncated capture and a synthetic latency regression.
+Capture your own reference run before using a latency threshold on a changed setup.
